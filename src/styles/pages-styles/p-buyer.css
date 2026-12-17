@@ -1,0 +1,138 @@
+/* === Buyer Pages === */
+.tn-buyer-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tn-buyer-panel {
+  background: var(--bg-surface, #282016);
+  border: 1px solid var(--border-subtle, rgba(184, 147, 90, 0.25));
+  border-radius: var(--radius-md, 12px);
+  padding: 22px 24px;
+}
+
+.tn-buyer-panel h2 {
+  margin: 0 0 16px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: var(--text-primary, #f3efea);
+}
+
+.tn-buyer-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tn-buyer-panel-header h2 {
+  margin: 0;
+}
+
+.tn-buyer-panel-link {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-gold, #b8935a);
+}
+
+.tn-buyer-panel-link:hover {
+  color: var(--accent-gold-light, #d4b27c);
+  text-decoration: underline;
+}
+
+.tn-buyer-cell-title {
+  font-weight: 500;
+  color: var(--text-primary, #f3efea);
+}
+
+.tn-buyer-cell-sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #b5aba0);
+  margin-top: 2px;
+}
+
+.tn-buyer-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tn-buyer-filter-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border-subtle, rgba(184, 147, 90, 0.25));
+  background: var(--bg-surface, #282016);
+  color: var(--text-secondary, #b5aba0);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.tn-buyer-filter-btn:hover {
+  border-color: var(--border-gold, rgba(184, 147, 90, 0.55));
+  color: var(--text-primary, #f3efea);
+}
+
+.tn-buyer-filter-btn.is-active {
+  background: rgba(184, 147, 90, 0.18);
+  border-color: var(--accent-gold, #b8935a);
+  color: var(--accent-gold-light, #d4b27c);
+}
+
+.tn-buyer-modal-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tn-buyer-modal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(184, 147, 90, 0.14);
+}
+
+.tn-buyer-modal-row span {
+  font-size: 0.82rem;
+  color: var(--text-secondary, #b5aba0);
+}
+
+.tn-buyer-modal-row strong {
+  font-size: 0.9rem;
+  color: var(--text-primary, #f3efea);
+}
+
+.tn-buyer-modal-notes span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary, #b5aba0);
+  margin-bottom: 6px;
+}
+
+.tn-buyer-modal-notes p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-primary, #f3efea);
+}
+
+.tn-buyer-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .tn-buyer-profile-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,219 @@
+/* === Dashboard Header === */
+.tn-dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tn-dash-breadcrumb {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold);
+  margin-bottom: 4px;
+}
+
+.tn-dash-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.tn-dash-header p {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.tn-dash-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* === Stats Cards === */
+.tn-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.tn-stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tn-stat-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+
+.tn-stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tn-stat-title {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.tn-stat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: rgba(184, 147, 90, 0.12);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-gold);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+}
+
+.tn-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.tn-stat-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.tn-stat-change {
+  font-weight: 600;
+}
+
+.tn-stat-change--positive {
+  color: #8fd1a4;
+}
+
+.tn-stat-change--negative {
+  color: #f09e9e;
+}
+
+.tn-stat-change--neutral {
+  color: var(--accent-gold);
+}
+
+.tn-stat-subtitle {
+  color: var(--text-muted);
+}
+
+/* === Data Table === */
+.tn-table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+.tn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.tn-table th,
+.tn-table td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(184, 147, 90, 0.12);
+  vertical-align: middle;
+}
+
+.tn-table th {
+  background: rgba(24, 19, 14, 0.55);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-gold);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tn-table td {
+  color: var(--text-primary);
+}
+
+.tn-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tn-table tbody tr:hover {
+  background: rgba(184, 147, 90, 0.05);
+}
+
+.tn-table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+/* === Status Badge === */
+.tn-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.tn-status-badge--gold {
+  border-color: var(--border-gold);
+  background: rgba(184, 147, 90, 0.14);
+  color: var(--accent-gold-light);
+}
+
+.tn-status-badge--success {
+  border-color: rgba(110, 198, 138, 0.4);
+  background: rgba(110, 198, 138, 0.14);
+  color: #9be0b2;
+}
+
+.tn-status-badge--warning {
+  border-color: rgba(226, 179, 88, 0.45);
+  background: rgba(226, 179, 88, 0.14);
+  color: #f0ca7d;
+}
+
+.tn-status-badge--danger {
+  border-color: rgba(224, 108, 108, 0.45);
+  background: rgba(224, 108, 108, 0.14);
+  color: #f2a7a7;
+}
+
+.tn-status-badge--muted {
+  border-color: rgba(181, 171, 160, 0.25);
+  background: rgba(181, 171, 160, 0.1);
+  color: var(--text-secondary);
+}

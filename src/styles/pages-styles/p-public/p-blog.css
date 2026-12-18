@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Trades Nexus — Blog Page Stylesheet (p-blog.css)
+   ========================================================================== */
+
+.tn-blog-page {
+  width: 100%;
+  background: var(--bg-light, #f7f4ef);
+  color: #1f1811;
+}
+
+.tn-blog-page .tn-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* === Top Page Banner (Dark Theme) === */
+.tn-blog-page .tn-page-banner {
+  background: linear-gradient(135deg, #18130e 0%, #282016 100%);
+  color: var(--text-primary, #f3efea);
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border-gold, rgba(184, 147, 90, 0.45));
+}
+
+.tn-blog-page .tn-section-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold, #b8935a);
+  margin-bottom: 8px;
+}
+
+.tn-blog-page .tn-page-banner h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 500;
+  color: var(--text-primary, #f3efea);
+}
+
+.tn-blog-page .tn-page-banner p {
+  margin: 0;
+  max-width: 620px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #b5aba0);
+}
+
+/* === Sections === */
+.tn-blog-page .tn-section {
+  padding: 68px 0;
+  background: var(--bg-light, #f7f4ef);
+}
+
+.tn-blog-page .tn-section--alt {
+  background: #f2ede4;
+  border-top: 1px solid rgba(184, 147, 90, 0.16);
+  border-bottom: 1px solid rgba(184, 147, 90, 0.16);
+}
+
+/* === Category Filters === */
+.tn-blog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.tn-blog-filter-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid rgba(184, 147, 90, 0.35);
+  background: #faf7f2;
+  color: #4a4239;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tn-blog-filter-btn:hover {
+  border-color: #b8935a;
+  color: #18130e;
+}
+
+.tn-blog-filter-btn.is-active {
+  background: #18130e;
+  color: var(--accent-gold-light, #d4b27c);
+  border-color: #18130e;
+}
+
+/* === Active Article Reader === */
+.tn-article-reader {
+  background: linear-gradient(165deg, #221a12 0%, #16110c 100%);
+  color: var(--text-primary, #f3efea);
+  border: 1px solid var(--border-gold, rgba(184, 147, 90, 0.55));
+  border-radius: 16px;
+  padding: 26px;
+  margin-bottom: 28px;
+  box-shadow: 0 14px 30px rgba(24, 19, 14, 0.14);
+}
+
+.tn-article-reader-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.tn-article-reader h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.45rem;
+  color: var(--text-primary, #f3efea);
+}
+
+.tn-article-reader p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #b5aba0);
+}
+
+/* === Blog Grid & Cards === */
+.tn-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.tn-blog-card {
+  position: relative;
+  background: linear-gradient(165deg, #221a12 0%, #16110c 100%);
+  color: var(--text-primary, #f3efea);
+  border: 1px solid rgba(212, 178, 124, 0.38);
+  border-radius: 16px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 30px rgba(24, 19, 14, 0.14);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.tn-blog-card:hover {
+  transform: translateY(-5px);
+  border-color: #d4b27c;
+  box-shadow: 0 20px 38px rgba(24, 19, 14, 0.22);
+}
+
+.tn-blog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--accent-gold, #b8935a);
+  margin-bottom: 10px;
+}
+
+.tn-blog-card h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-primary, #f3efea);
+}
+
+.tn-blog-card p {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #b5aba0);
+}
+
+.tn-blog-footer {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* === Bottom CTA Banner (Dark Theme) === */
+.tn-blog-page .tn-cta-banner {
+  background: linear-gradient(135deg, #18130e 0%, #282016 100%);
+  color: var(--text-primary, #f3efea);
+  border: 1px solid var(--border-gold, rgba(184, 147, 90, 0.45));
+  border-radius: 16px;
+  padding: 32px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.tn-blog-page .tn-cta-banner h2 {
+  margin: 6px 0 8px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+  font-weight: 500;
+  color: var(--text-primary, #f3efea);
+}
+
+.tn-blog-page .tn-cta-banner p {
+  margin: 0;
+  max-width: 580px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #b5aba0);
+}
+
+.tn-blog-page .tn-cta-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* === Responsive Breakpoints === */
+@media (max-width: 960px) {
+  .tn-blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tn-blog-page .tn-cta-banner {
+    padding: 24px 20px;
+  }
+}

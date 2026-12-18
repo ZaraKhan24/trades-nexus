@@ -1,6 +1,27 @@
 import { Link } from "react-router-dom";
 import Button from "../../components/common/Button";
 
+const HERO_IMAGE_URL =
+  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80";
+
+const PROCESS_STEPS = [
+  {
+    step: "Step 01",
+    title: "Market & Sector Audit",
+    desc: "Target buyer profiles, sector demand, and pricing positioning across Islamabad & Rawalpindi.",
+  },
+  {
+    step: "Step 02",
+    title: "Campaign & Launch Execution",
+    desc: "High-intent lead funnels, visual pitch assets, and private launch positioning.",
+  },
+  {
+    step: "Step 03",
+    title: "Private Viewings & Closing",
+    desc: "Curated walkthroughs at IK Tower, E-11/3 and direct advisory for serious buyers.",
+  },
+];
+
 const SERVICES = [
   {
     id: "srv-1",
@@ -49,22 +70,83 @@ const SERVICES = [
 export default function Services() {
   return (
     <div className="tn-public-page tn-services-page">
-      <div className="tn-page-banner">
-        <div className="tn-container">
-          <span className="tn-section-kicker">Trades Nexus Solutions</span>
-          <h1>Real Estate Marketing &amp; Advisory Services</h1>
-          <p>
-            Structured marketing, project launch support, and private tour
-            coordination from our office at IK Tower, E-11/3, Islamabad.
-          </p>
+      {/* Animated Hero / Page Banner */}
+      <header className="tn-page-banner tn-services-hero">
+        <div className="tn-services-hero-media" aria-hidden="true">
+          <img
+            src={HERO_IMAGE_URL}
+            alt="Modern luxury architecture and real estate advisory"
+            className="tn-services-hero-img"
+          />
+          <div className="tn-services-hero-overlay" />
         </div>
-      </div>
 
-      <section className="tn-section">
+        <div className="tn-container tn-services-hero-inner">
+          <div className="tn-services-hero-content">
+            <span className="tn-section-kicker tn-srv-anim-up">
+              Trades Nexus Solutions
+            </span>
+            <h1 className="tn-srv-anim-up tn-srv-delay-1">
+              Real Estate Marketing &amp; Advisory Services
+            </h1>
+            <p className="tn-srv-anim-up tn-srv-delay-2">
+              Structured marketing, project launch support, and private tour
+              coordination from our office at IK Tower, E-11/3, Islamabad.
+            </p>
+          </div>
+
+          <div className="tn-services-hero-card tn-srv-anim-up tn-srv-delay-2">
+            <span className="tn-hero-card-label">Islamabad Advisory Desk</span>
+            <strong>IK Tower, E-11/3</strong>
+            <p>
+              Campaign strategy, launch positioning, and private client
+              viewings tailored for developers and property owners.
+            </p>
+            <div className="tn-hero-card-actions">
+              <Link to="/contact?tour=private">
+                <Button variant="primary" size="sm">
+                  Book Private Tour
+                </Button>
+              </Link>
+              <Link to="/properties" className="tn-hero-card-link">
+                Explore Properties →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Services Body */}
+      <section className="tn-section tn-services-body-section">
         <div className="tn-container">
+          <div className="tn-services-section-head">
+            <span className="tn-section-kicker">Core Capabilities</span>
+            <h2>Tailored Solutions for Developers &amp; Property Owners</h2>
+            <p>
+              From high-intent digital campaigns to private walkthroughs, every
+              engagement is structured for clarity and measurable outreach.
+            </p>
+          </div>
+
+          {/* 3-Step Advisory Strip */}
+          <div className="tn-services-process-strip">
+            {PROCESS_STEPS.map((item) => (
+              <div key={item.step} className="tn-process-step-card">
+                <span className="tn-process-step-num">{item.step}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Service Cards Grid */}
           <div className="tn-services-grid">
-            {SERVICES.map((service) => (
-              <article key={service.id} className="tn-service-card">
+            {SERVICES.map((service, idx) => (
+              <article
+                key={service.id}
+                className="tn-service-card tn-srv-anim-up"
+                style={{ animationDelay: `${0.08 * (idx + 1)}s` }}
+              >
                 <div className="tn-service-card-top">
                   <span className="tn-service-tag">{service.tag}</span>
                   <span className="tn-service-index">Advisory</span>

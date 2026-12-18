@@ -8,6 +8,7 @@ import { NotificationProvider } from "./context/NotificationContext";
 // Layouts
 import MainLayout from "./components/layout/MainLayout";
 import DashboardLayout from "./components/layout/DashboardLayout";
+import ScrollToTop from "./components/common/ScrollToTop";
 
 // Auth Pages
 import Login from "./pages/auth/Login";
@@ -25,6 +26,15 @@ import About from "./pages/public/About";
 import Contact from "./pages/public/Contact";
 import Unauthorized from "./pages/public/Unauthorized";
 import NotFound from "./pages/public/NotFound";
+
+// Public Page Stylesheets
+import "./styles/pages-styles/p-public/p-home.css";
+import "./styles/pages-styles/p-public/p-properties.css";
+import "./styles/pages-styles/p-public/p-services.css";
+import "./styles/pages-styles/p-public/p-agents.css";
+import "./styles/pages-styles/p-public/p-blog.css";
+import "./styles/pages-styles/p-public/p-about.css";
+import "./styles/pages-styles/p-public/p-contact.css";
 
 // Buyer Pages
 import BuyerDashboard from "./pages/buyer/BuyerDashboard";
@@ -50,13 +60,13 @@ import ManageInquiries from "./pages/admin/ManageInquiries";
 import ManageReviews from "./pages/admin/ManageReviews";
 import AdminProfile from "./pages/admin/AdminProfile";
 
-
 export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
         <NotificationProvider>
           <BrowserRouter>
+            <ScrollToTop />
             <Routes>
               {/* Auth Routes */}
               <Route path="/login" element={<Login />} />

@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Trades Nexus — Contact Page Stylesheet (p-contact.css)
+   ========================================================================== */
+
+.tn-contact-page {
+  width: 100%;
+  background: var(--bg-light, #f7f4ef);
+  color: #1f1811;
+}
+
+.tn-contact-page .tn-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* === Top Page Banner (Dark Theme) === */
+.tn-contact-page .tn-page-banner {
+  background: linear-gradient(135deg, #18130e 0%, #282016 100%);
+  color: var(--text-primary, #f3efea);
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border-gold, rgba(184, 147, 90, 0.45));
+}
+
+.tn-contact-page .tn-section-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold, #b8935a);
+  margin-bottom: 8px;
+}
+
+.tn-contact-page .tn-page-banner h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 500;
+  color: var(--text-primary, #f3efea);
+}
+
+.tn-contact-page .tn-page-banner p {
+  margin: 0;
+  max-width: 620px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #b5aba0);
+}
+
+/* === Sections === */
+.tn-contact-page .tn-section {
+  padding: 68px 0;
+  background: var(--bg-light, #f7f4ef);
+}
+
+.tn-contact-page .tn-section--alt {
+  background: #f2ede4;
+  border-top: 1px solid rgba(184, 147, 90, 0.16);
+  border-bottom: 1px solid rgba(184, 147, 90, 0.16);
+}
+
+/* === Contact Grid & Cards === */
+.tn-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.tn-contact-info-card,
+.tn-contact-form-card {
+  background: linear-gradient(165deg, #221a12 0%, #16110c 100%);
+  color: var(--text-primary, #f3efea);
+  border: 1px solid rgba(212, 178, 124, 0.42);
+  border-radius: var(--radius-md, 12px);
+  padding: 28px;
+  box-shadow: 0 14px 30px rgba(24, 19, 14, 0.16);
+}
+
+.tn-contact-info-card h2,
+.tn-contact-form-card h2 {
+  margin: 0 0 18px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text-primary, #f3efea);
+}
+
+.tn-contact-details-list {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tn-contact-details-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tn-contact-details-list span {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted, #9b9084);
+}
+
+.tn-contact-details-list strong,
+.tn-contact-details-list a {
+  font-size: 0.94rem;
+  color: var(--accent-gold-light, #d4b27c);
+  text-decoration: none;
+}
+
+.tn-contact-details-list a:hover {
+  text-decoration: underline;
+  color: #f3dcaf;
+}
+
+.tn-contact-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tn-quick-pill {
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #18130e;
+  background: linear-gradient(135deg, #d7b782 0%, #9e7944 100%);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm, 6px);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.tn-quick-pill:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* === Bottom CTA Banner (Dark Theme) === */
+.tn-contact-page .tn-cta-banner {
+  background: linear-gradient(135deg, #18130e 0%, #282016 100%);
+  color: var(--text-primary, #f3efea);
+  border: 1px solid var(--border-gold, rgba(184, 147, 90, 0.45));
+  border-radius: 16px;
+  padding: 32px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.tn-contact-page .tn-cta-banner h2 {
+  margin: 6px 0 8px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+  font-weight: 500;
+  color: var(--text-primary, #f3efea);
+}
+
+.tn-contact-page .tn-cta-banner p {
+  margin: 0;
+  max-width: 580px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #b5aba0);
+}
+
+.tn-contact-page .tn-cta-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* === Responsive Breakpoints === */
+@media (max-width: 1024px) {
+  .tn-contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .tn-contact-page .tn-cta-banner {
+    padding: 24px 20px;
+  }
+}

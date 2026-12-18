@@ -5,238 +5,340 @@ import Button from "../../components/common/Button";
 const AGENTS_HERO_IMAGE =
   "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1600&q=80";
 
-const DESK_FILTERS = [
-  { id: "all", label: "All Desks" },
-  { id: "advisory", label: "Advisory & Launches" },
-  { id: "residential", label: "Residential & Villas" },
-  { id: "commercial", label: "Commercial & Campaigns" },
-];
-
 const AGENTS = [
   {
     id: "agt-1",
-    desk: "advisory",
     initials: "SH",
+    photo:
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80",
     name: "Shahid",
     role: "Founder & Principal Marketing Advisor",
-    badge: "Principal Advisor",
+    tier: "PRINCIPAL ADVISOR",
+    rating: "5.0",
+    deskType: "advisory",
+    location: "Islamabad · E-11/3",
+    languages: "Urdu, English, Punjabi",
     focus: "Project Launches, Investor Relations & E-11/3 Advisory",
-    coverage: "Islamabad · E-11/3 & New Launches",
-    deskCode: "Desk 01",
+    saleCount: 18,
+    leaseCount: 9,
     email: "Shahid@tradesnexus.net",
     phone: "+92 304 8641786",
+    whatsappHref:
+      "https://wa.me/923048641786?text=Hello%20Shahid%2C%20I%20would%20like%20advisory%20from%20Trades%20Nexus.",
   },
   {
     id: "agt-2",
-    desk: "residential",
     initials: "TN",
+    photo:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80",
     name: "Residential & Villa Desk",
     role: "Signature Homes & Private Viewings",
-    badge: "Verified Desk",
+    tier: "SUPER DESK",
+    rating: "4.9",
+    deskType: "residential",
+    location: "Islamabad · Sectors",
+    languages: "English, Urdu",
     focus: "Villas, Penthouses & Sector Residences in Islamabad",
-    coverage: "Islamabad · Signature Residences",
-    deskCode: "Desk 02",
+    saleCount: 24,
+    leaseCount: 11,
     email: "Shahid@tradesnexus.net",
     phone: "+92 304 8641786",
+    whatsappHref:
+      "https://wa.me/923048641786?text=Hello%20Residential%20Desk%2C%20I%20want%20to%20view%20villas%20in%20Islamabad.",
   },
   {
     id: "agt-3",
-    desk: "commercial",
     initials: "CM",
+    photo:
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80",
     name: "Commercial & Campaign Desk",
     role: "Commercial Suites & Digital Campaigns",
-    badge: "Senior Consultant Desk",
+    tier: "CAMPAIGN DESK",
+    rating: "4.8",
+    deskType: "commercial",
+    location: "Islamabad & Rawalpindi",
+    languages: "English, Urdu",
     focus: "Corporate Floors, Retail Spaces & Lead Campaigns",
-    coverage: "Islamabad & Rawalpindi · Commercial",
-    deskCode: "Desk 03",
+    saleCount: 14,
+    leaseCount: 16,
     email: "Shahid@tradesnexus.net",
     phone: "+92 304 8641786",
+    whatsappHref:
+      "https://wa.me/923048641786?text=Hello%20Commercial%20Desk%2C%20I%20need%20commercial%20space%20details.",
+  },
+  {
+    id: "agt-4",
+    initials: "IK",
+    photo:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80",
+    name: "Launch & Valuation Desk",
+    role: "Developer Positioning & Launch Funnels",
+    tier: "ADVISORY",
+    rating: "4.9",
+    deskType: "advisory",
+    location: "E-11/3 · IK Tower",
+    languages: "English, Urdu",
+    focus: "Launch Roadmaps, Pitch Decks & Investor Previews",
+    saleCount: 12,
+    leaseCount: 5,
+    email: "Shahid@tradesnexus.net",
+    phone: "+92 304 8641786",
+    whatsappHref:
+      "https://wa.me/923048641786?text=Hello%20Launch%20Desk%2C%20we%20are%20planning%20a%20new%20project.",
   },
 ];
 
 export default function Agents() {
-  const [selectedDesk, setSelectedDesk] = useState("all");
-  const [searchTerm, setSearchTerm] = useState("");
+  const [directoryMode, setDirectoryMode] = useState("agents");
+  const [query, setQuery] = useState("");
+  const [deskType, setDeskType] = useState("all");
+  const [languageFilter, setLanguageFilter] = useState("all");
+  const [showAll, setShowAll] = useState(true);
 
   const filteredAgents = useMemo(() => {
-    const q = searchTerm.trim().toLowerCase();
-    return AGENTS.filter((agent) => {
-      const matchesDesk = selectedDesk === "all" || agent.desk === selectedDesk;
+    const q = query.trim().toLowerCase();
+    const list = AGENTS.filter((agent) => {
+      const matchesMode =
+        directoryMode === "agents" || agent.deskType !== "advisory" || agent.id === "agt-1";
+      const matchesType = deskType === "all" || agent.deskType === deskType;
+      const matchesLang =
+        languageFilter === "all" ||
+        agent.languages.toLowerCase().includes(languageFilter.toLowerCase());
       const matchesQuery =
         !q ||
         agent.name.toLowerCase().includes(q) ||
         agent.role.toLowerCase().includes(q) ||
-        agent.focus.toLowerCase().includes(q) ||
-        agent.coverage.toLowerCase().includes(q);
-      return matchesDesk && matchesQuery;
+        agent.location.toLowerCase().includes(q) ||
+        agent.focus.toLowerCase().includes(q);
+      return matchesMode && matchesType && matchesLang && matchesQuery;
     });
-  }, [selectedDesk, searchTerm]);
+    return showAll ? list : list.slice(0, 2);
+  }, [directoryMode, query, deskType, languageFilter, showAll]);
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    setShowAll(true);
+  };
 
   return (
-    <div className="tn-public-page tn-agents-page">
-      {/* Animated Hero Banner */}
-      <header className="tn-page-banner tn-agents-hero">
-        <div className="tn-agents-hero-media" aria-hidden="true">
-          <img
-            src={AGENTS_HERO_IMAGE}
-            alt="Trades Nexus real estate advisors and modern architecture"
-            className="tn-agents-hero-img"
-          />
-          <div className="tn-agents-hero-overlay" />
-        </div>
+    <div className="tn-public-page tn-agents-page tn-agents-directory-page">
+      {/* Hero Banner with Centered Multi-Field Search Bar */}
+      <header className="tn-agt-dir-hero">
+        <img
+          src={AGENTS_HERO_IMAGE}
+          alt="Trades Nexus advisory team and real estate consultation"
+          className="tn-agt-dir-hero-bg"
+        />
+        <div className="tn-agt-dir-hero-scrim" />
 
-        <div className="tn-container tn-agents-hero-inner">
-          <div className="tn-agents-hero-content">
-            <span className="tn-section-kicker tn-agt-anim-up">
-              Trades Nexus Team
-            </span>
-            <h1 className="tn-agt-anim-up tn-agt-delay-1">
-              Advisors &amp; Marketing Specialists
-            </h1>
-            <p className="tn-agt-anim-up tn-agt-delay-2">
-              Connect directly with our team at IK Tower, E-11/3, Islamabad for
-              private viewings, listings, and campaign support.
-            </p>
-          </div>
+        <div className="tn-container tn-agt-dir-hero-inner">
+          <span className="tn-section-kicker tn-agt-anim-up">
+            IK Tower · E-11/3 · Islamabad
+          </span>
+          <h1 className="tn-agt-anim-up tn-agt-delay-1">
+            Find your advisor to find a property
+          </h1>
 
-          <div className="tn-agents-hero-stats tn-agt-anim-up tn-agt-delay-2">
-            <div className="tn-agt-stat-pill">
-              <strong>IK Tower, E-11/3</strong>
-              <span>Islamabad Advisory Hub</span>
+          <form className="tn-agt-search-panel tn-agt-anim-up tn-agt-delay-2" onSubmit={handleSearchSubmit}>
+            <div className="tn-agt-search-top">
+              <div className="tn-agt-mode-tabs" role="tablist" aria-label="Directory type">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={directoryMode === "agents"}
+                  className={`tn-agt-mode-tab ${directoryMode === "agents" ? "is-active" : ""}`}
+                  onClick={() => setDirectoryMode("agents")}
+                >
+                  Advisors
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={directoryMode === "desks"}
+                  className={`tn-agt-mode-tab ${directoryMode === "desks" ? "is-active" : ""}`}
+                  onClick={() => setDirectoryMode("desks")}
+                >
+                  Desks
+                </button>
+              </div>
+
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Enter sector, location, or advisor name"
+                aria-label="Enter sector, location, or advisor name"
+                className="tn-agt-main-input"
+              />
             </div>
-            <div className="tn-agt-stat-pill">
-              <strong>3 Dedicated Desks</strong>
-              <span>Advisory · Villas · Commercial</span>
+
+            <div className="tn-agt-search-bottom">
+              <select
+                value={deskType}
+                onChange={(e) => setDeskType(e.target.value)}
+                aria-label="Specialization"
+                className="tn-agt-select"
+              >
+                <option value="all">All specializations</option>
+                <option value="residential">Residential &amp; Villas</option>
+                <option value="commercial">Commercial &amp; Suites</option>
+                <option value="advisory">Launches &amp; Advisory</option>
+              </select>
+
+              <select
+                value={languageFilter}
+                onChange={(e) => setLanguageFilter(e.target.value)}
+                aria-label="Language"
+                className="tn-agt-select"
+              >
+                <option value="all">All languages</option>
+                <option value="English">English</option>
+                <option value="Urdu">Urdu</option>
+                <option value="Punjabi">Punjabi</option>
+              </select>
+
+              <button type="submit" className="tn-agt-search-submit" aria-label="Search advisors">
+                Search
+              </button>
             </div>
-          </div>
+          </form>
         </div>
       </header>
 
-      {/* Main Agents Body */}
-      <section className="tn-section tn-agents-body-section">
+      {/* Main Directory Body */}
+      <section className="tn-section tn-agt-dir-body">
         <div className="tn-container">
-          {/* Filter & Search Toolbar */}
-          <div className="tn-agents-toolbar">
-            <div className="tn-agents-filter-pills" role="group" aria-label="Filter advisory desks">
-              {DESK_FILTERS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setSelectedDesk(item.id)}
-                  className={`tn-agents-filter-btn ${
-                    selectedDesk === item.id ? "is-active" : ""
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+          {/* Featured Banner Strip */}
+          <div className="tn-agt-spotlight-strip">
+            <div className="tn-agt-spotlight-copy">
+              <h2>List or launch with Trades Nexus specialists</h2>
+              <p>
+                Connect with verified desks at IK Tower, E-11/3 for private
+                viewings, campaign funnels, and investor outreach.
+              </p>
+              <Link to="/contact?tour=private">
+                <Button variant="primary" size="sm">
+                  Book Private Tour
+                </Button>
+              </Link>
             </div>
 
-            <div className="tn-agents-search-box">
-              <input
-                type="search"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search advisor, desk, or sector..."
-                aria-label="Search advisors or desks"
-                className="tn-agents-search-input"
-              />
+            <div className="tn-agt-spotlight-badge-box" aria-hidden="true">
+              <span className="tn-agt-spotlight-seal">TN</span>
+              <div>
+                <strong>Verified Desks</strong>
+                <span>Islamabad · Rawalpindi</span>
+              </div>
             </div>
           </div>
 
-          {/* Agents Cards Grid */}
+          {/* 2-Column Directory Cards */}
           {filteredAgents.length > 0 ? (
-            <div className="tn-agents-grid">
-              {filteredAgents.map((agent, idx) => (
-                <article
-                  key={agent.id}
-                  className="tn-agent-card tn-agt-anim-up"
-                  style={{ animationDelay: `${0.08 * (idx + 1)}s` }}
-                >
-                  <div className="tn-agent-card-top-bar">
-                    <span className="tn-agent-badge">{agent.badge}</span>
-                    <span className="tn-agent-desk-code">{agent.deskCode}</span>
+            <div className="tn-agt-dir-grid">
+              {filteredAgents.map((agent) => (
+                <article key={agent.id} className="tn-agt-dir-card">
+                  <div className="tn-agt-photo-col">
+                    <img
+                      src={agent.photo}
+                      alt={agent.name}
+                      className="tn-agt-photo"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                    <span className="tn-agt-photo-initials">{agent.initials}</span>
                   </div>
 
-                  <div className="tn-agent-top">
-                    <div className="tn-agent-avatar">{agent.initials}</div>
-                    <div>
-                      <h2>{agent.name}</h2>
-                      <span className="tn-agent-role">{agent.role}</span>
+                  <div className="tn-agt-info-col">
+                    <div className="tn-agt-card-header">
+                      <div>
+                        <h2>{agent.name}</h2>
+                        <p className="tn-agt-role">{agent.role}</p>
+                      </div>
+                      <span className="tn-agt-office-tag">TN · E-11/3</span>
                     </div>
-                  </div>
 
-                  <p className="tn-agent-focus">{agent.focus}</p>
+                    <div className="tn-agt-chips">
+                      <span className="tn-agt-chip tn-agt-chip--gold">
+                        ★ {agent.tier}
+                      </span>
+                      <span className="tn-agt-chip">★ {agent.rating}</span>
+                    </div>
 
-                  <div className="tn-agent-coverage">
-                    <span>Coverage</span>
-                    <strong>{agent.coverage}</strong>
-                  </div>
+                    <dl className="tn-agt-specs">
+                      <div>
+                        <dt>Desk</dt>
+                        <dd>{agent.location}</dd>
+                      </div>
+                      <div>
+                        <dt>Languages</dt>
+                        <dd>{agent.languages}</dd>
+                      </div>
+                    </dl>
 
-                  <div className="tn-agent-meta">
-                    <a href={`mailto:${agent.email}`}>{agent.email}</a>
-                    <a href="tel:+923048641786">{agent.phone}</a>
-                  </div>
+                    <p className="tn-agt-focus-note">{agent.focus}</p>
 
-                  <div className="tn-agent-actions">
-                    <Link
-                      to={`/contact?tour=private&advisor=${encodeURIComponent(
-                        agent.name
-                      )}`}
-                    >
-                      <Button variant="primary" size="sm" fullWidth>
-                        Book Private Tour
-                      </Button>
-                    </Link>
+                    <div className="tn-agt-counts">
+                      <span>
+                        Listings: <strong>{agent.saleCount}</strong>
+                      </span>
+                      <span>
+                        Advisory: <strong>{agent.leaseCount}</strong>
+                      </span>
+                    </div>
+
+                    <div className="tn-agt-card-actions">
+                      <a
+                        href={agent.whatsappHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="tn-agt-wa-btn"
+                      >
+                        WhatsApp
+                      </a>
+                      <Link
+                        to={`/contact?tour=private&advisor=${encodeURIComponent(
+                          agent.name
+                        )}`}
+                        className="tn-agt-tour-link"
+                      >
+                        Book Tour →
+                      </Link>
+                    </div>
                   </div>
                 </article>
               ))}
             </div>
           ) : (
-            <div className="tn-agents-empty">
-              <h3>No matching advisor or desk found</h3>
-              <p>Try clearing your search or switching back to All Desks.</p>
+            <div className="tn-agt-empty">
+              <h3>No advisors match your filters</h3>
+              <p>Reset search or specialization to view all desks.</p>
               <button
                 type="button"
-                className="tn-agents-reset-btn"
+                className="tn-agt-reset-btn"
                 onClick={() => {
-                  setSelectedDesk("all");
-                  setSearchTerm("");
+                  setQuery("");
+                  setDeskType("all");
+                  setLanguageFilter("all");
+                  setDirectoryMode("agents");
                 }}
               >
                 Reset Filters
               </button>
             </div>
           )}
-        </div>
-      </section>
 
-      {/* Bottom CTA Banner */}
-      <section className="tn-section tn-section--alt">
-        <div className="tn-container">
-          <div className="tn-cta-banner tn-agents-cta-banner">
-            <div className="tn-agents-cta-copy">
-              <span className="tn-section-kicker">Direct Desk Access</span>
-              <h2>Need Immediate Guidance on a Listing or Launch?</h2>
-              <p>
-                Call or WhatsApp +92 304 8641786, email Shahid@tradesnexus.net,
-                or visit IK Tower, E-11/3, Islamabad.
-              </p>
+          {AGENTS.length > 2 && (
+            <div className="tn-agt-view-all-wrap">
+              <button
+                type="button"
+                className="tn-agt-view-all-btn"
+                onClick={() => setShowAll((prev) => !prev)}
+              >
+                {showAll ? "Show Less" : "View All"}
+              </button>
             </div>
-
-            <div className="tn-cta-banner-actions">
-              <Link to="/properties">
-                <Button variant="outline" size="lg">
-                  Browse Listings
-                </Button>
-              </Link>
-              <Link to="/contact">
-                <Button variant="primary" size="lg">
-                  Contact Office
-                </Button>
-              </Link>
-            </div>
-          </div>
+          )}
         </div>
       </section>
     </div>

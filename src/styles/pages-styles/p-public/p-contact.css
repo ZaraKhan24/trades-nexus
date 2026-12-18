@@ -15,38 +15,152 @@
   padding: 0 24px;
 }
 
-/* === Top Page Banner (Dark Theme) === */
-.tn-contact-page .tn-page-banner {
-  background: linear-gradient(135deg, #18130e 0%, #282016 100%);
+/* === Animations === */
+@keyframes tnContactKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tnContactFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tn-contact-anim-up {
+  opacity: 0;
+  animation: tnContactFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tn-contact-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.tn-contact-delay-2 {
+  animation-delay: 0.18s;
+}
+
+/* === Centered Hero Banner with Background Image === */
+.tn-contact-page .tn-page-banner.tn-contact-hero {
+  position: relative;
+  overflow: hidden;
+  background: #120e0a;
   color: var(--text-primary, #f3efea);
-  padding: 56px 0;
-  border-bottom: 1px solid var(--border-gold, rgba(184, 147, 90, 0.45));
+  padding: 88px 0;
+  border-bottom: 1px solid rgba(212, 178, 124, 0.45);
+}
+
+.tn-contact-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.tn-contact-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  animation: tnContactKenBurns 22s ease-in-out infinite;
+  filter: brightness(0.66) contrast(1.06) saturate(1.06);
+}
+
+.tn-contact-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+      circle at center,
+      rgba(18, 14, 10, 0.64) 0%,
+      rgba(14, 10, 7, 0.9) 100%
+    );
+}
+
+.tn-contact-hero-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 780px;
 }
 
 .tn-contact-page .tn-section-kicker {
   display: inline-block;
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--accent-gold, #b8935a);
-  margin-bottom: 8px;
+  color: #e5c68f;
+  margin-bottom: 10px;
 }
 
 .tn-contact-page .tn-page-banner h1 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-family: var(--font-display, Georgia, serif);
-  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.95rem, 3.6vw, 2.85rem);
   font-weight: 500;
-  color: var(--text-primary, #f3efea);
+  line-height: 1.14;
+  color: #ffffff;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.68);
 }
 
 .tn-contact-page .tn-page-banner p {
-  margin: 0;
+  margin: 0 auto;
   max-width: 620px;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text-secondary, #b5aba0);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #e6ddd0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.tn-contact-hero-pills {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tn-contact-topic-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 178, 124, 0.45);
+  background: rgba(24, 19, 14, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f3efea;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.tn-contact-topic-pill:hover {
+  border-color: #e5c68f;
+  color: #f6e4be;
+  transform: translateY(-1px);
+}
+
+.tn-contact-topic-pill.is-active {
+  background: linear-gradient(135deg, #dec08c 0%, #b38b50 100%);
+  color: #18120c;
+  border-color: rgba(255, 243, 219, 0.65);
 }
 
 /* === Sections === */
@@ -74,9 +188,17 @@
   background: linear-gradient(165deg, #221a12 0%, #16110c 100%);
   color: var(--text-primary, #f3efea);
   border: 1px solid rgba(212, 178, 124, 0.42);
-  border-radius: var(--radius-md, 12px);
+  border-radius: var(--radius-md, 14px);
   padding: 28px;
   box-shadow: 0 14px 30px rgba(24, 19, 14, 0.16);
+}
+
+.tn-contact-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
 .tn-contact-info-card h2,
@@ -86,6 +208,20 @@
   font-size: 1.3rem;
   font-weight: 500;
   color: var(--text-primary, #f3efea);
+}
+
+.tn-contact-card-head h2 {
+  margin: 0;
+}
+
+.tn-copy-toast {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(212, 178, 124, 0.18);
+  border: 1px solid rgba(212, 178, 124, 0.45);
+  color: #f3dcaf;
+  font-size: 0.74rem;
+  font-weight: 600;
 }
 
 .tn-contact-details-list {
@@ -100,7 +236,7 @@
 .tn-contact-details-list li {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .tn-contact-details-list span {
@@ -108,6 +244,13 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--text-muted, #9b9084);
+}
+
+.tn-contact-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .tn-contact-details-list strong,
@@ -119,6 +262,23 @@
 
 .tn-contact-details-list a:hover {
   text-decoration: underline;
+  color: #f3dcaf;
+}
+
+.tn-copy-btn {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(212, 178, 124, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e6dfd5;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tn-copy-btn:hover {
+  background: rgba(212, 178, 124, 0.2);
   color: #f3dcaf;
 }
 

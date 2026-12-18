@@ -6,7 +6,6 @@ import "./styles/components-styles/c-common.css";
 import "./styles/components-styles/c-property.css";
 import "./styles/components-styles/c-form.css";
 import "./styles/components-styles/c-dashboard.css";
-import "./styles/pages-styles/p-public.css";
 import "./styles/pages-styles/p-buyer.css";
 import "./styles/pages-styles/p-seller.css";
 import "./styles/pages-styles/p-admin.css";

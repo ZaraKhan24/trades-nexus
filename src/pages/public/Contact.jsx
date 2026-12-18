@@ -4,6 +4,9 @@ import Input from "../../components/common/Input";
 import Select from "../../components/common/Select";
 import Button from "../../components/common/Button";
 
+const CONTACT_HERO_IMAGE =
+  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85";
+
 const INQUIRY_TYPES = [
   { value: "private_tour", label: "Book Private Tour" },
   { value: "property_buying", label: "Buying / Investment Inquiry" },
@@ -23,6 +26,7 @@ export default function Contact() {
     message: "",
   });
   const [sent, setSent] = useState(false);
+  const [copiedText, setCopiedText] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -33,29 +37,83 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setSent(true);
-    setFormData((prev) => ({ ...prev, name: "", email: "", phone: "", message: "" }));
+    setFormData((prev) => ({
+      ...prev,
+      name: "",
+      email: "",
+      phone: "",
+      message: "",
+    }));
+  };
+
+  const handleCopy = async (value, label) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedText(`${label} copied`);
+      setTimeout(() => setCopiedText(""), 2200);
+    } catch {
+      setCopiedText(value);
+      setTimeout(() => setCopiedText(""), 2200);
+    }
   };
 
   return (
     <div className="tn-public-page tn-contact-page">
-      <div className="tn-page-banner">
-        <div className="tn-container">
-          <span className="tn-section-kicker">Get In Touch</span>
-          <h1>
+      {/* Centered Hero Banner with Background Image */}
+      <header className="tn-page-banner tn-contact-hero">
+        <div className="tn-contact-hero-media" aria-hidden="true">
+          <img
+            src={CONTACT_HERO_IMAGE}
+            alt="Luxury Islamabad interior consultation space"
+            className="tn-contact-hero-img"
+          />
+          <div className="tn-contact-hero-overlay" />
+        </div>
+
+        <div className="tn-container tn-contact-hero-center">
+          <span className="tn-section-kicker tn-contact-anim-up">
+            Get In Touch
+          </span>
+          <h1 className="tn-contact-anim-up tn-contact-delay-1">
             {isPrivateTour ? "Book a Private Tour" : "Contact Trades Nexus"}
           </h1>
-          <p>
+          <p className="tn-contact-anim-up tn-contact-delay-2">
             Reach out for private property viewings, listings, or real estate
             marketing consultations.
           </p>
+
+          <div className="tn-contact-hero-pills tn-contact-anim-up tn-contact-delay-2">
+            {INQUIRY_TYPES.map((item) => (
+              <button
+                key={item.value}
+                type="button"
+                className={`tn-contact-topic-pill ${
+                  formData.topic === item.value ? "is-active" : ""
+                }`}
+                onClick={() =>
+                  setFormData((prev) => ({ ...prev, topic: item.value }))
+                }
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      </header>
 
       <section className="tn-section">
         <div className="tn-container tn-contact-grid">
           {/* Contact Details Card */}
           <div className="tn-contact-info-card">
-            <h2>Office &amp; Direct Channels</h2>
+            <div className="tn-contact-card-head">
+              <h2>Office &amp; Direct Channels</h2>
+              {copiedText && (
+                <span className="tn-copy-toast" role="status">
+                  {copiedText}
+                </span>
+              )}
+            </div>
+
             <ul className="tn-contact-details-list">
               <li>
                 <span>Office Address</span>
@@ -63,13 +121,31 @@ export default function Contact() {
               </li>
               <li>
                 <span>Email</span>
-                <a href="mailto:Shahid@tradesnexus.net">
-                  Shahid@tradesnexus.net
-                </a>
+                <div className="tn-contact-value-row">
+                  <a href="mailto:Shahid@tradesnexus.net">
+                    Shahid@tradesnexus.net
+                  </a>
+                  <button
+                    type="button"
+                    className="tn-copy-btn"
+                    onClick={() => handleCopy("Shahid@tradesnexus.net", "Email")}
+                  >
+                    Copy
+                  </button>
+                </div>
               </li>
               <li>
                 <span>Phone / WhatsApp</span>
-                <a href="tel:+923048641786">+92 304 8641786</a>
+                <div className="tn-contact-value-row">
+                  <a href="tel:+923048641786">+92 304 8641786</a>
+                  <button
+                    type="button"
+                    className="tn-copy-btn"
+                    onClick={() => handleCopy("+92 304 8641786", "Number")}
+                  >
+                    Copy
+                  </button>
+                </div>
               </li>
             </ul>
 
